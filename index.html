@@ -1,0 +1,2167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VoiceFlow AI - Complete Voice Agent SaaS Platform</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --secondary: #10b981;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+            --dark: #1f2937;
+            --light: #f9fafb;
+            --gray: #6b7280;
+            --border: #e5e7eb;
+            --sidebar-width: 260px;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: var(--dark);
+            display: flex;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        /* Sidebar */
+        .sidebar {
+            width: var(--sidebar-width);
+            background: white;
+            border-right: 1px solid var(--border);
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+            z-index: 100;
+            transition: transform 0.3s;
+        }
+        
+        .sidebar-header {
+            padding: 24px 20px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo-icon {
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 18px;
+        }
+        
+        .logo-text {
+            font-weight: 700;
+            font-size: 20px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .tenant-selector {
+            margin: 20px;
+            padding: 12px;
+            background: var(--light);
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .nav-section {
+            padding: 8px 0;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .nav-title {
+            padding: 12px 20px;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--gray);
+            font-weight: 600;
+        }
+        
+        .nav-item {
+            padding: 12px 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            font-size: 14px;
+            transition: all 0.2s;
+            border-left: 3px solid transparent;
+        }
+        
+        .nav-item:hover {
+            background-color: var(--light);
+            color: var(--primary);
+        }
+        
+        .nav-item.active {
+            background-color: rgba(99, 102, 241, 0.05);
+            color: var(--primary);
+            border-left-color: var(--primary);
+        }
+        
+        .nav-item i {
+            width: 20px;
+            text-align: center;
+        }
+        
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            margin-left: var(--sidebar-width);
+            padding: 0;
+            transition: margin-left 0.3s;
+        }
+        
+        .topbar {
+            background: white;
+            padding: 18px 30px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+        
+        .page-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--dark);
+        }
+        
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .notification-badge {
+            position: relative;
+            cursor: pointer;
+        }
+        
+        .notification-badge::after {
+            content: '3';
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: var(--danger);
+            color: white;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            font-size: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        
+        .content-area {
+            padding: 30px;
+            min-height: calc(100vh - 80px);
+        }
+        
+        /* Dashboard Stats */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .stat-card {
+            background: white;
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            border: 1px solid var(--border);
+        }
+        
+        .stat-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+        
+        .stat-title {
+            font-size: 14px;
+            color: var(--gray);
+            font-weight: 500;
+        }
+        
+        .stat-value {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 8px;
+        }
+        
+        .stat-change {
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        
+        .stat-change.positive {
+            color: var(--secondary);
+        }
+        
+        .stat-change.negative {
+            color: var(--danger);
+        }
+        
+        /* Module Cards */
+        .modules-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 24px;
+            margin-bottom: 40px;
+        }
+        
+        .module-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            border: 1px solid var(--border);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        
+        .module-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+        }
+        
+        .module-header {
+            padding: 20px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .module-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 20px;
+        }
+        
+        .module-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--dark);
+        }
+        
+        .module-desc {
+            font-size: 14px;
+            color: var(--gray);
+        }
+        
+        .module-body {
+            padding: 20px;
+        }
+        
+        .module-features {
+            list-style: none;
+            margin-bottom: 20px;
+        }
+        
+        .module-features li {
+            padding: 8px 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+        }
+        
+        .module-features li i {
+            color: var(--secondary);
+        }
+        
+        .module-actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .btn {
+            padding: 10px 18px;
+            border-radius: 8px;
+            font-weight: 500;
+            font-size: 14px;
+            cursor: pointer;
+            border: none;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: var(--primary-dark);
+        }
+        
+        .btn-outline {
+            background: transparent;
+            color: var(--primary);
+            border: 1px solid var(--primary);
+        }
+        
+        .btn-outline:hover {
+            background: rgba(99, 102, 241, 0.05);
+        }
+        
+        /* Module Specific Pages */
+        .module-page {
+            display: none;
+        }
+        
+        .module-page.active {
+            display: block;
+            animation: fadeIn 0.3s;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+        
+        .page-actions {
+            display: flex;
+            gap: 12px;
+        }
+        
+        .section-card {
+            background: white;
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 24px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            border: 1px solid var(--border);
+        }
+        
+        .section-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: var(--dark);
+        }
+        
+        /* Form Styles */
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            font-size: 14px;
+            color: var(--dark);
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px 16px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            font-size: 14px;
+            transition: border-color 0.2s;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+        
+        .form-row {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .form-row .form-group {
+            flex: 1;
+        }
+        
+        /* Table Styles */
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .data-table th {
+            text-align: left;
+            padding: 12px 16px;
+            font-weight: 600;
+            font-size: 14px;
+            color: var(--gray);
+            border-bottom: 2px solid var(--border);
+        }
+        
+        .data-table td {
+            padding: 16px;
+            border-bottom: 1px solid var(--border);
+            font-size: 14px;
+        }
+        
+        .data-table tr:hover {
+            background-color: var(--light);
+        }
+        
+        .status-badge {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 500;
+            display: inline-block;
+        }
+        
+        .status-active {
+            background-color: rgba(16, 185, 129, 0.1);
+            color: var(--secondary);
+        }
+        
+        .status-inactive {
+            background-color: rgba(239, 68, 68, 0.1);
+            color: var(--danger);
+        }
+        
+        .status-pending {
+            background-color: rgba(245, 158, 11, 0.1);
+            color: var(--warning);
+        }
+        
+        /* Real-time Call Dashboard */
+        .call-dashboard {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 24px;
+        }
+        
+        .active-calls {
+            background: white;
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            border: 1px solid var(--border);
+        }
+        
+        .call-item {
+            display: flex;
+            align-items: center;
+            padding: 16px;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .call-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 16px;
+            color: var(--primary);
+        }
+        
+        .call-info {
+            flex: 1;
+        }
+        
+        .call-number {
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+        
+        .call-duration {
+            font-size: 12px;
+            color: var(--gray);
+        }
+        
+        .call-status {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+        
+        .status-ongoing {
+            background-color: rgba(99, 102, 241, 0.1);
+            color: var(--primary);
+        }
+        
+        /* AI Agent Builder */
+        .agent-builder {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+        
+        .voice-preview {
+            background: linear-gradient(135deg, #1f2937, #374151);
+            border-radius: 12px;
+            padding: 30px;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .voice-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 36px;
+            margin-bottom: 20px;
+        }
+        
+        .voice-controls {
+            display: flex;
+            gap: 12px;
+            margin-top: 20px;
+        }
+        
+        /* Tabs */
+        .tabs {
+            display: flex;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 24px;
+        }
+        
+        .tab {
+            padding: 12px 24px;
+            font-weight: 500;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            transition: all 0.2s;
+        }
+        
+        .tab.active {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        /* Workflow Builder */
+        .workflow-canvas {
+            background: var(--light);
+            border-radius: 12px;
+            min-height: 400px;
+            padding: 30px;
+            position: relative;
+            overflow: auto;
+        }
+        
+        .workflow-node {
+            background: white;
+            border-radius: 8px;
+            padding: 16px;
+            width: 200px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            border: 1px solid var(--border);
+            position: absolute;
+            cursor: move;
+        }
+        
+        .node-header {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 12px;
+            font-weight: 600;
+            color: var(--primary);
+        }
+        
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .sidebar {
+                transform: translateX(-100%);
+            }
+            
+            .main-content {
+                margin-left: 0;
+            }
+            
+            .sidebar.active {
+                transform: translateX(0);
+            }
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 20px;
+            color: var(--dark);
+            cursor: pointer;
+        }
+        
+        @media (max-width: 1200px) {
+            .mobile-menu-btn {
+                display: block;
+            }
+        }
+        
+        /* Loading States */
+        .loading {
+            opacity: 0.7;
+            pointer-events: none;
+        }
+        
+        /* Toast Notifications */
+        .toast-container {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1000;
+        }
+        
+        .toast {
+            background: white;
+            border-radius: 8px;
+            padding: 16px 20px;
+            margin-top: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border-left: 4px solid var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            animation: slideIn 0.3s;
+        }
+        
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Sidebar Navigation -->
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-wave-square"></i>
+                </div>
+                <div class="logo-text">VoiceFlow AI</div>
+            </div>
+        </div>
+        
+        <div class="tenant-selector" id="tenantSelector">
+            <span>Acme Corporation</span>
+            <i class="fas fa-chevron-down"></i>
+        </div>
+        
+        <div class="nav-section">
+            <div class="nav-title">Core Platform</div>
+            <a href="#dashboard" class="nav-item active" data-page="dashboard">
+                <i class="fas fa-tachometer-alt"></i>
+                <span>Dashboard</span>
+            </a>
+            <a href="#ai-agents" class="nav-item" data-page="ai-agents">
+                <i class="fas fa-robot"></i>
+                <span>AI Voice Agents</span>
+            </a>
+            <a href="#telephony" class="nav-item" data-page="telephony">
+                <i class="fas fa-phone-alt"></i>
+                <span>Telephony Engine</span>
+            </a>
+            <a href="#campaigns" class="nav-item" data-page="campaigns">
+                <i class="fas fa-bullhorn"></i>
+                <span>Outbound Campaigns</span>
+            </a>
+        </div>
+        
+        <div class="nav-section">
+            <div class="nav-title">Integrations</div>
+            <a href="#calendar" class="nav-item" data-page="calendar">
+                <i class="fas fa-calendar-alt"></i>
+                <span>Calendar & Scheduling</span>
+            </a>
+            <a href="#automation" class="nav-item" data-page="automation">
+                <i class="fas fa-cogs"></i>
+                <span>Automation Workflows</span>
+            </a>
+            <a href="#email" class="nav-item" data-page="email">
+                <i class="fas fa-envelope"></i>
+                <span>Email Automation</span>
+            </a>
+            <a href="#whatsapp" class="nav-item" data-page="whatsapp">
+                <i class="fab fa-whatsapp"></i>
+                <span>WhatsApp Integration</span>
+            </a>
+        </div>
+        
+        <div class="nav-section">
+            <div class="nav-title">Management</div>
+            <a href="#analytics" class="nav-item" data-page="analytics">
+                <i class="fas fa-chart-bar"></i>
+                <span>Call Analytics</span>
+            </a>
+            <a href="#billing" class="nav-item" data-page="billing">
+                <i class="fas fa-credit-card"></i>
+                <span>Billing & Subscriptions</span>
+            </a>
+            <a href="#tenants" class="nav-item" data-page="tenants">
+                <i class="fas fa-building"></i>
+                <span>Tenant Management</span>
+            </a>
+            <a href="#security" class="nav-item" data-page="security">
+                <i class="fas fa-shield-alt"></i>
+                <span>Security & Compliance</span>
+            </a>
+        </div>
+        
+        <div class="nav-section">
+            <div class="nav-title">Support</div>
+            <a href="#api" class="nav-item" data-page="api">
+                <i class="fas fa-code"></i>
+                <span>API & Documentation</span>
+            </a>
+            <a href="#settings" class="nav-item" data-page="settings">
+                <i class="fas fa-cog"></i>
+                <span>System Settings</span>
+            </a>
+        </div>
+    </div>
+    
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Top Bar -->
+        <div class="topbar">
+            <div class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </div>
+            <div class="page-title" id="pageTitle">Dashboard</div>
+            <div class="user-menu">
+                <div class="notification-badge">
+                    <i class="fas fa-bell"></i>
+                </div>
+                <div class="user-avatar" id="userAvatar">
+                    AS
+                </div>
+            </div>
+        </div>
+        
+        <!-- Content Area - Dashboard (Default Page) -->
+        <div class="content-area">
+            <div class="module-page active" id="dashboard">
+                <!-- Dashboard Stats -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <div class="stat-title">Active Calls</div>
+                            <i class="fas fa-phone-alt" style="color: var(--primary);"></i>
+                        </div>
+                        <div class="stat-value" id="activeCalls">12</div>
+                        <div class="stat-change positive">
+                            <i class="fas fa-arrow-up"></i>
+                            <span>3 from yesterday</span>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <div class="stat-title">AI Agents</div>
+                            <i class="fas fa-robot" style="color: var(--secondary);"></i>
+                        </div>
+                        <div class="stat-value" id="aiAgents">8</div>
+                        <div class="stat-change positive">
+                            <i class="fas fa-arrow-up"></i>
+                            <span>2 new this week</span>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <div class="stat-title">Campaign Success Rate</div>
+                            <i class="fas fa-chart-line" style="color: var(--warning);"></i>
+                        </div>
+                        <div class="stat-value" id="successRate">94.2%</div>
+                        <div class="stat-change positive">
+                            <i class="fas fa-arrow-up"></i>
+                            <span>2.1% increase</span>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <div class="stat-title">Monthly Cost</div>
+                            <i class="fas fa-credit-card" style="color: var(--danger);"></i>
+                        </div>
+                        <div class="stat-value" id="monthlyCost">$2,847</div>
+                        <div class="stat-change negative">
+                            <i class="fas fa-arrow-down"></i>
+                            <span>12% under budget</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Platform Modules Overview -->
+                <h2 style="margin: 30px 0 20px 0; font-size: 22px; font-weight: 700;">Platform Modules</h2>
+                <div class="modules-grid">
+                    <!-- AI Voice Agents Module -->
+                    <div class="module-card">
+                        <div class="module-header">
+                            <div class="module-icon">
+                                <i class="fas fa-robot"></i>
+                            </div>
+                            <div>
+                                <div class="module-title">AI Voice Agents</div>
+                                <div class="module-desc">Configure AI assistants with custom voices and knowledge</div>
+                            </div>
+                        </div>
+                        <div class="module-body">
+                            <ul class="module-features">
+                                <li><i class="fas fa-check-circle"></i> Real-time STT → LLM → TTS pipeline</li>
+                                <li><i class="fas fa-check-circle"></i> Multilingual support (English + Arabic)</li>
+                                <li><i class="fas fa-check-circle"></i> Knowledge base uploads (files/URLs/text)</li>
+                                <li><i class="fas fa-check-circle"></i> Voice tuning & simulation mode</li>
+                            </ul>
+                            <div class="module-actions">
+                                <button class="btn btn-primary" onclick="navigateTo('ai-agents')">
+                                    <i class="fas fa-cog"></i> Configure
+                                </button>
+                                <button class="btn btn-outline" onclick="testAgent()">
+                                    <i class="fas fa-play"></i> Test Agent
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Telephony Engine Module -->
+                    <div class="module-card">
+                        <div class="module-header">
+                            <div class="module-icon">
+                                <i class="fas fa-phone-alt"></i>
+                            </div>
+                            <div>
+                                <div class="module-title">Telephony & Voice Engine</div>
+                                <div class="module-desc">Twilio/SIP integration with real-time streaming</div>
+                            </div>
+                        </div>
+                        <div class="module-body">
+                            <ul class="module-features">
+                                <li><i class="fas fa-check-circle"></i> Twilio Media Streams & SIP REFER</li>
+                                <li><i class="fas fa-check-circle"></i> AI↔Human & AI↔AI transfers</li>
+                                <li><i class="fas fa-check-circle"></i> Sentiment detection & voicemail handling</li>
+                                <li><i class="fas fa-check-circle"></i> Fallback vendor logic</li>
+                            </ul>
+                            <div class="module-actions">
+                                <button class="btn btn-primary" onclick="navigateTo('telephony')">
+                                    <i class="fas fa-cog"></i> Configure
+                                </button>
+                                <button class="btn btn-outline" onclick="makeTestCall()">
+                                    <i class="fas fa-phone"></i> Test Call
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Multi-Tenant Architecture Module -->
+                    <div class="module-card">
+                        <div class="module-header">
+                            <div class="module-icon">
+                                <i class="fas fa-building"></i>
+                            </div>
+                            <div>
+                                <div class="module-title">Multi-Tenant SaaS</div>
+                                <div class="module-desc">Isolated environments with RBAC and API management</div>
+                            </div>
+                        </div>
+                        <div class="module-body">
+                            <ul class="module-features">
+                                <li><i class="fas fa-check-circle"></i> Isolated tenant environments</li>
+                                <li><i class="fas fa-check-circle"></i> RBAC (Owner/Admin/Agent/Viewer)</li>
+                                <li><i class="fas fa-check-circle"></i> API key generation & management</li>
+                                <li><i class="fas fa-check-circle"></i> Super Admin dashboard</li>
+                            </ul>
+                            <div class="module-actions">
+                                <button class="btn btn-primary" onclick="navigateTo('tenants')">
+                                    <i class="fas fa-users-cog"></i> Manage Tenants
+                                </button>
+                                <button class="btn btn-outline" onclick="generateApiKey()">
+                                    <i class="fas fa-key"></i> Generate API Key
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Call Analytics Module -->
+                    <div class="module-card">
+                        <div class="module-header">
+                            <div class="module-icon">
+                                <i class="fas fa-chart-bar"></i>
+                            </div>
+                            <div>
+                                <div class="module-title">Call Analytics</div>
+                                <div class="module-desc">Real-time insights with sentiment analysis</div>
+                            </div>
+                        </div>
+                        <div class="module-body">
+                            <ul class="module-features">
+                                <li><i class="fas fa-check-circle"></i> Transcripts & audio player</li>
+                                <li><i class="fas fa-check-circle"></i> Cost breakdown & performance metrics</li>
+                                <li><i class="fas fa-check-circle"></i> Sentiment graphs & real-time dashboard</li>
+                                <li><i class="fas fa-check-circle"></i> Custom reporting</li>
+                            </ul>
+                            <div class="module-actions">
+                                <button class="btn btn-primary" onclick="navigateTo('analytics')">
+                                    <i class="fas fa-chart-line"></i> View Analytics
+                                </button>
+                                <button class="btn btn-outline" onclick="generateReport()">
+                                    <i class="fas fa-file-export"></i> Export Report
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Billing System Module -->
+                    <div class="module-card">
+                        <div class="module-header">
+                            <div class="module-icon">
+                                <i class="fas fa-credit-card"></i>
+                            </div>
+                            <div>
+                                <div class="module-title">Billing System</div>
+                                <div class="module-desc">Stripe integration with usage-based billing</div>
+                            </div>
+                        </div>
+                        <div class="module-body">
+                            <ul class="module-features">
+                                <li><i class="fas fa-check-circle"></i> Stripe subscription management</li>
+                                <li><i class="fas fa-check-circle"></i> Usage-based billing & credit wallet</li>
+                                <li><i class="fas fa-check-circle"></i> Invoices & overage alerts</li>
+                                <li><i class="fas fa-check-circle"></i> Multi-currency support</li>
+                            </ul>
+                            <div class="module-actions">
+                                <button class="btn btn-primary" onclick="navigateTo('billing')">
+                                    <i class="fas fa-receipt"></i> View Billing
+                                </button>
+                                <button class="btn btn-outline" onclick="addCredits()">
+                                    <i class="fas fa-plus-circle"></i> Add Credits
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Automation Workflows Module -->
+                    <div class="module-card">
+                        <div class="module-header">
+                            <div class="module-icon">
+                                <i class="fas fa-cogs"></i>
+                            </div>
+                            <div>
+                                <div class="module-title">Automation Workflows</div>
+                                <div class="module-desc">Drag-and-drop builder with Zapier integration</div>
+                            </div>
+                        </div>
+                        <div class="module-body">
+                            <ul class="module-features">
+                                <li><i class="fas fa-check-circle"></i> Drag-and-drop workflow builder</li>
+                                <li><i class="fas fa-check-circle"></i> Zapier & API integrations</li>
+                                <li><i class="fas fa-check-circle"></i> Transfer rule editor</li>
+                                <li><i class="fas fa-check-circle"></i> Animated visualization</li>
+                            </ul>
+                            <div class="module-actions">
+                                <button class="btn btn-primary" onclick="navigateTo('automation')">
+                                    <i class="fas fa-project-diagram"></i> Build Workflow
+                                </button>
+                                <button class="btn btn-outline" onclick="testWorkflow()">
+                                    <i class="fas fa-play"></i> Test Flow
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Real-time Call Dashboard -->
+                <div class="section-card">
+                    <div class="section-title">Active Calls Dashboard</div>
+                    <div class="call-dashboard">
+                        <div class="active-calls">
+                            <h3 style="margin-bottom: 20px; font-weight: 600;">Currently Active Calls</h3>
+                            <div class="call-item">
+                                <div class="call-avatar">
+                                    <i class="fas fa-user"></i>
+                                </div>
+                                <div class="call-info">
+                                    <div class="call-number">+1 (555) 123-4567</div>
+                                    <div class="call-duration">Duration: 04:32</div>
+                                </div>
+                                <div class="call-status status-ongoing">Live</div>
+                            </div>
+                            <div class="call-item">
+                                <div class="call-avatar">
+                                    <i class="fas fa-user-tie"></i>
+                                </div>
+                                <div class="call-info">
+                                    <div class="call-number">+1 (555) 987-6543</div>
+                                    <div class="call-duration">Duration: 01:15</div>
+                                </div>
+                                <div class="call-status status-ongoing">Live</div>
+                            </div>
+                            <div class="call-item">
+                                <div class="call-avatar">
+                                    <i class="fas fa-building"></i>
+                                </div>
+                                <div class="call-info">
+                                    <div class="call-number">Sales Campaign #4</div>
+                                    <div class="call-duration">Outbound - Agent: "Sales Pro"</div>
+                                </div>
+                                <div class="call-status status-ongoing">Dialing</div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="section-card">
+                                <div class="section-title">Call Statistics</div>
+                                <div style="padding: 10px 0;">
+                                    <div style="display: flex; justify-content: space-between; margin-bottom: 12px;">
+                                        <span>Success Rate:</span>
+                                        <span style="font-weight: 600;">94.2%</span>
+                                    </div>
+                                    <div style="display: flex; justify-content: space-between; margin-bottom: 12px;">
+                                        <span>Avg Call Duration:</span>
+                                        <span style="font-weight: 600;">2m 14s</span>
+                                    </div>
+                                    <div style="display: flex; justify-content: space-between; margin-bottom: 12px;">
+                                        <span>Sentiment Score:</span>
+                                        <span style="font-weight: 600; color: var(--secondary);">+0.72</span>
+                                    </div>
+                                    <div style="display: flex; justify-content: space-between;">
+                                        <span>Cost Today:</span>
+                                        <span style="font-weight: 600;">$142.50</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <button class="btn btn-primary" style="width: 100%; margin-top: 20px;" onclick="navigateTo('analytics')">
+                                <i class="fas fa-chart-bar"></i> View Detailed Analytics
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- AI Voice Agents Page -->
+            <div class="module-page" id="ai-agents">
+                <div class="page-header">
+                    <div>
+                        <h1 style="font-size: 28px; font-weight: 700; margin-bottom: 8px;">AI Voice Agents</h1>
+                        <p style="color: var(--gray);">Configure and manage your AI voice assistants</p>
+                    </div>
+                    <div class="page-actions">
+                        <button class="btn btn-outline" onclick="testAllAgents()">
+                            <i class="fas fa-play-circle"></i> Test All
+                        </button>
+                        <button class="btn btn-primary" onclick="createNewAgent()">
+                            <i class="fas fa-plus"></i> Create New Agent
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="section-card">
+                    <div class="section-title">Your AI Agents</div>
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Agent Name</th>
+                                <th>Voice</th>
+                                <th>Language</th>
+                                <th>Status</th>
+                                <th>Calls Today</th>
+                                <th>Success Rate</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <div style="display: flex; align-items: center; gap: 10px;">
+                                        <div style="width: 36px; height: 36px; background: var(--primary); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: white;">
+                                            <i class="fas fa-robot"></i>
+                                        </div>
+                                        <div>
+                                            <div style="font-weight: 600;">Sales Pro</div>
+                                            <div style="font-size: 12px; color: var(--gray);">B2B Sales</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>ElevenLabs - Brian</td>
+                                <td>English (US)</td>
+                                <td><span class="status-badge status-active">Active</span></td>
+                                <td>142</td>
+                                <td>96.4%</td>
+                                <td>
+                                    <button class="btn btn-outline" style="padding: 6px 12px; font-size: 13px;" onclick="editAgent('Sales Pro')">
+                                        <i class="fas fa-edit"></i> Edit
+                                    </button>
+                                    <button class="btn btn-outline" style="padding: 6px 12px; font-size: 13px; margin-left: 8px;" onclick="testAgent()">
+                                        <i class="fas fa-play"></i> Test
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div style="display: flex; align-items: center; gap: 10px;">
+                                        <div style="width: 36px; height: 36px; background: var(--secondary); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: white;">
+                                            <i class="fas fa-headset"></i>
+                                        </div>
+                                        <div>
+                                            <div style="font-weight: 600;">Support Assistant</div>
+                                            <div style="font-size: 12px; color: var(--gray);">Customer Support</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>ElevenLabs - Sarah</td>
+                                <td>English + Arabic</td>
+                                <td><span class="status-badge status-active">Active</span></td>
+                                <td>89</td>
+                                <td>92.1%</td>
+                                <td>
+                                    <button class="btn btn-outline" style="padding: 6px 12px; font-size: 13px;" onclick="editAgent('Support Assistant')">
+                                        <i class="fas fa-edit"></i> Edit
+                                    </button>
+                                    <button class="btn btn-outline" style="padding: 6px 12px; font-size: 13px; margin-left: 8px;" onclick="testAgent()">
+                                        <i class="fas fa-play"></i> Test
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div style="display: flex; align-items: center; gap: 10px;">
+                                        <div style="width: 36px; height: 36px; background: var(--warning); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: white;">
+                                            <i class="fas fa-calendar-check"></i>
+                                        </div>
+                                        <div>
+                                            <div style="font-weight: 600;">Appointment Setter</div>
+                                            <div style="font-size: 12px; color: var(--gray);">Medical Office</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>OpenAI - Allison</td>
+                                <td>English (UK)</td>
+                                <td><span class="status-badge status-active">Active</span></td>
+                                <td>67</td>
+                                <td>88.3%</td>
+                                <td>
+                                    <button class="btn btn-outline" style="padding: 6px 12px; font-size: 13px;" onclick="editAgent('Appointment Setter')">
+                                        <i class="fas fa-edit"></i> Edit
+                                    </button>
+                                    <button class="btn btn-outline" style="padding: 6px 12px; font-size: 13px; margin-left: 8px;" onclick="testAgent()">
+                                        <i class="fas fa-play"></i> Test
+                                    </button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="agent-builder">
+                    <div class="section-card">
+                        <div class="section-title">Agent Configuration</div>
+                        <div class="form-group">
+                            <label class="form-label">Agent Name</label>
+                            <input type="text" class="form-control" id="agentName" value="Sales Pro" placeholder="Enter agent name">
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label">Primary Language</label>
+                                <select class="form-control" id="agentLanguage">
+                                    <option>English (US)</option>
+                                    <option>English (UK)</option>
+                                    <option>Arabic (Modern Standard)</option>
+                                    <option>Arabic (Egyptian)</option>
+                                    <option>Spanish</option>
+                                    <option>French</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Voice Model</label>
+                                <select class="form-control" id="agentVoice">
+                                    <option>ElevenLabs - Brian</option>
+                                    <option>ElevenLabs - Sarah</option>
+                                    <option>ElevenLabs - Chris</option>
+                                    <option>OpenAI - Allison</option>
+                                    <option>OpenAI - Marcus</option>
+                                    <option>Custom Voice</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Knowledge Base</label>
+                            <div style="border: 1px dashed var(--border); border-radius: 8px; padding: 20px; text-align: center; margin-top: 8px;">
+                                <i class="fas fa-cloud-upload-alt" style="font-size: 36px; color: var(--gray); margin-bottom: 10px;"></i>
+                                <div style="margin-bottom: 15px;">Drag & drop files or click to upload</div>
+                                <div style="font-size: 12px; color: var(--gray); margin-bottom: 15px;">Supports: PDF, DOC, TXT, URLs</div>
+                                <button class="btn btn-outline" onclick="uploadKnowledge()">
+                                    <i class="fas fa-upload"></i> Upload Files
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">AI Model Configuration</label>
+                            <select class="form-control" id="aiModel">
+                                <option>GPT-4 Turbo</option>
+                                <option>GPT-4</option>
+                                <option>Claude 3 Opus</option>
+                                <option>Claude 3 Sonnet</option>
+                                <option>Gemini Pro</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">
+                                <input type="checkbox" id="enableSimulation" checked> Enable "Fix AI Response" Simulation Mode
+                            </label>
+                        </div>
+                        
+                        <button class="btn btn-primary" style="width: 100%; padding: 14px;" onclick="saveAgentConfig()">
+                            <i class="fas fa-save"></i> Save Agent Configuration
+                        </button>
+                    </div>
+                    
+                    <div class="voice-preview">
+                        <div class="voice-avatar">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <h3 style="margin-bottom: 10px;">Voice Preview</h3>
+                        <p style="text-align: center; margin-bottom: 20px; opacity: 0.8;">Test how your agent will sound to callers</p>
+                        
+                        <div style="background: rgba(255,255,255,0.1); padding: 15px; border-radius: 8px; margin-bottom: 20px; width: 100%;">
+                            <div style="font-size: 14px; margin-bottom: 10px;">Sample Response:</div>
+                            <div style="font-size: 16px;">"Hello, this is your AI assistant. How can I help you today?"</div>
+                        </div>
+                        
+                        <div class="voice-controls">
+                            <button class="btn btn-primary" onclick="playVoicePreview()">
+                                <i class="fas fa-play"></i> Play Preview
+                            </button>
+                            <button class="btn" style="background: rgba(255,255,255,0.1); color: white;" onclick="stopVoicePreview()">
+                                <i class="fas fa-stop"></i> Stop
+                            </button>
+                        </div>
+                        
+                        <div style="margin-top: 30px; width: 100%;">
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                                <span>Voice Speed:</span>
+                                <span id="voiceSpeedValue">Normal</span>
+                            </div>
+                            <input type="range" min="0.5" max="1.5" step="0.1" value="1" class="form-control" style="padding: 0;" oninput="updateVoiceSpeed(this.value)" id="voiceSpeed">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Telephony Engine Page -->
+            <div class="module-page" id="telephony">
+                <div class="page-header">
+                    <div>
+                        <h1 style="font-size: 28px; font-weight: 700; margin-bottom: 8px;">Telephony & Voice Engine</h1>
+                        <p style="color: var(--gray);">Configure Twilio, SIP, and real-time streaming settings</p>
+                    </div>
+                    <div class="page-actions">
+                        <button class="btn btn-outline" onclick="testTelephony()">
+                            <i class="fas fa-vial"></i> Run Diagnostics
+                        </button>
+                        <button class="btn btn-primary" onclick="makeTestCall()">
+                            <i class="fas fa-phone"></i> Make Test Call
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="tabs">
+                    <div class="tab active" data-tab="twilio">Twilio Configuration</div>
+                    <div class="tab" data-tab="sip">SIP Integration</div>
+                    <div class="tab" data-tab="streaming">Real-time Streaming</div>
+                    <div class="tab" data-tab="transfers">Call Transfers</div>
+                </div>
+                
+                <div class="tab-content active" id="twilio">
+                    <div class="section-card">
+                        <div class="section-title">Twilio Account Settings</div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label">Account SID</label>
+                                <input type="password" class="form-control" value="ACXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX" readonly>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Auth Token</label>
+                                <input type="password" class="form-control" value="********************************" readonly>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Twilio Phone Number</label>
+                            <input type="text" class="form-control" value="+1 (555) 123-4567">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Webhook URL for Incoming Calls</label>
+                            <input type="text" class="form-control" value="https://api.voiceflow.ai/webhook/twilio/incoming">
+                            <div style="font-size: 12px; color: var(--gray); margin-top: 5px;">Twilio will POST call data to this URL</div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Media Streams WebSocket URL</label>
+                            <input type="text" class="form-control" value="wss://api.voiceflow.ai/ws/twilio-media">
+                            <div style="font-size: 12px; color: var(--gray); margin-top: 5px;">For real-time audio streaming</div>
+                        </div>
+                        
+                        <button class="btn btn-primary" onclick="saveTwilioConfig()">
+                            <i class="fas fa-save"></i> Save Twilio Settings
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="tab-content" id="sip">
+                    <div class="section-card">
+                        <div class="section-title">SIP Trunk Configuration</div>
+                        <div class="form-group">
+                            <label class="form-label">SIP Provider</label>
+                            <select class="form-control">
+                                <option>Twilio Elastic SIP</option>
+                                <option>Bandwidth.com</option>
+                                <option>VoIP.ms</option>
+                                <option>Flowroute</option>
+                                <option>Custom SIP Server</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label">SIP Server</label>
+                                <input type="text" class="form-control" value="sip.example.com">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Port</label>
+                                <input type="number" class="form-control" value="5060">
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label">Username</label>
+                                <input type="text" class="form-control" value="voiceflow_sip">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Password</label>
+                                <input type="password" class="form-control" value="************">
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">SIP REFER Support</label>
+                            <div>
+                                <label style="display: inline-flex; align-items: center; margin-right: 20px;">
+                                    <input type="radio" name="sipRefer" checked> Enabled
+                                </label>
+                                <label style="display: inline-flex; align-items: center;">
+                                    <input type="radio" name="sipRefer"> Disabled
+                                </label>
+                            </div>
+                            <div style="font-size: 12px; color: var(--gray); margin-top: 5px;">Required for AI↔Human and AI↔AI call transfers</div>
+                        </div>
+                        
+                        <button class="btn btn-primary" onclick="testSipConnection()">
+                            <i class="fas fa-network-wired"></i> Test SIP Connection
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="tab-content" id="streaming">
+                    <div class="section-card">
+                        <div class="section-title">Real-time Streaming Settings</div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">STT (Speech-to-Text) Provider</label>
+                            <select class="form-control" id="sttProvider">
+                                <option>OpenAI Whisper</option>
+                                <option>Google Speech-to-Text</option>
+                                <option>Amazon Transcribe</option>
+                                <option>Microsoft Azure Speech</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">TTS (Text-to-Speech) Provider</label>
+                            <select class="form-control" id="ttsProvider">
+                                <option>ElevenLabs</option>
+                                <option>Amazon Polly</option>
+                                <option>Google Text-to-Speech</option>
+                                <option>Microsoft Azure TTS</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Real-time Pipeline Settings</label>
+                            <div style="background: var(--light); padding: 15px; border-radius: 8px; margin-top: 8px;">
+                                <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px;">
+                                    <span>STT → LLM → TTS Latency</span>
+                                    <span style="font-weight: 600;" id="latencyValue">128ms</span>
+                                </div>
+                                <input type="range" min="50" max="500" value="128" class="form-control" style="padding: 0;" oninput="updateLatency(this.value)" id="latencySlider">
+                                <div style="display: flex; justify-content: space-between; font-size: 11px; color: var(--gray); margin-top: 5px;">
+                                    <span>Faster (50ms)</span>
+                                    <span>Balanced</span>
+                                    <span>Higher Quality (500ms)</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Fallback Logic</label>
+                            <div style="background: var(--light); padding: 15px; border-radius: 8px; margin-top: 8px;">
+                                <div style="margin-bottom: 10px;">If primary provider fails, use:</div>
+                                <div style="display: flex; gap: 10px;">
+                                    <select class="form-control" style="flex: 1;">
+                                        <option>Google Speech-to-Text</option>
+                                        <option>Amazon Transcribe</option>
+                                    </select>
+                                    <select class="form-control" style="flex: 1;">
+                                        <option>Amazon Polly</option>
+                                        <option>Google Text-to-Speech</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Sentiment Detection</label>
+                            <div>
+                                <label style="display: inline-flex; align-items: center; margin-right: 20px;">
+                                    <input type="checkbox" checked> Enable Real-time Sentiment Analysis
+                                </label>
+                            </div>
+                            <div style="font-size: 12px; color: var(--gray); margin-top: 5px;">Analyze caller emotion during conversation</div>
+                        </div>
+                        
+                        <button class="btn btn-primary" onclick="testStreamingPipeline()">
+                            <i class="fas fa-bolt"></i> Test Streaming Pipeline
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Outbound Campaigns Page -->
+            <div class="module-page" id="campaigns">
+                <div class="page-header">
+                    <div>
+                        <h1 style="font-size: 28px; font-weight: 700; margin-bottom: 8px;">Outbound Campaigns</h1>
+                        <p style="color: var(--gray);">Manage batch calling campaigns with AI agents</p>
+                    </div>
+                    <div class="page-actions">
+                        <button class="btn btn-outline" onclick="exportCampaignData()">
+                            <i class="fas fa-file-export"></i> Export
+                        </button>
+                        <button class="btn btn-primary" onclick="createNewCampaign()">
+                            <i class="fas fa-plus"></i> New Campaign
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="section-card">
+                    <div class="section-title">Active Campaigns</div>
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Campaign Name</th>
+                                <th>AI Agent</th>
+                                <th>Contacts</th>
+                                <th>Progress</th>
+                                <th>Success Rate</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td style="font-weight: 600;">Q4 Sales Outreach</td>
+                                <td>Sales Pro</td>
+                                <td>1,250 / 5,000</td>
+                                <td>
+                                    <div style="display: flex; align-items: center; gap: 10px;">
+                                        <div style="flex: 1; height: 8px; background: var(--border); border-radius: 4px; overflow: hidden;">
+                                            <div style="width: 25%; height: 100%; background: var(--primary);"></div>
+                                        </div>
+                                        <span>25%</span>
+                                    </div>
+                                </td>
+                                <td>22.4%</td>
+                                <td><span class="status-badge status-active">Running</span></td>
+                                <td>
+                                    <button class="btn btn-outline" style="padding: 6px 12px; font-size: 13px;" onclick="pauseCampaign('Q4 Sales Outreach')">
+                                        <i class="fas fa-pause"></i> Pause
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="font-weight: 600;">Customer Follow-up</td>
+                                <td>Support Assistant</td>
+                                <td>342 / 500</td>
+                                <td>
+                                    <div style="display: flex; align-items: center; gap: 10px;">
+                                        <div style="flex: 1; height: 8px; background: var(--border); border-radius: 4px; overflow: hidden;">
+                                            <div style="width: 68%; height: 100%; background: var(--secondary);"></div>
+                                        </div>
+                                        <span>68%</span>
+                                    </div>
+                                </td>
+                                <td>45.6%</td>
+                                <td><span class="status-badge status-active">Running</span></td>
+                                <td>
+                                    <button class="btn btn-outline" style="padding: 6px 12px; font-size: 13px;" onclick="pauseCampaign('Customer Follow-up')">
+                                        <i class="fas fa-pause"></i> Pause
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="font-weight: 600;">Appointment Reminders</td>
+                                <td>Appointment Setter</td>
+                                <td>89 / 89</td>
+                                <td>
+                                    <div style="display: flex; align-items: center; gap: 10px;">
+                                        <div style="flex: 1; height: 8px; background: var(--border); border-radius: 4px; overflow: hidden;">
+                                            <div style="width: 100%; height: 100%; background: var(--warning);"></div>
+                                        </div>
+                                        <span>100%</span>
+                                    </div>
+                                </td>
+                                <td>78.9%</td>
+                                <td><span class="status-badge status-active">Completed</span></td>
+                                <td>
+                                    <button class="btn btn-outline" style="padding: 6px 12px; font-size: 13px;" onclick="viewCampaignReport('Appointment Reminders')">
+                                        <i class="fas fa-chart-bar"></i> Report
+                                    </button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="section-card">
+                    <div class="section-title">Create New Campaign</div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Campaign Name</label>
+                            <input type="text" class="form-control" placeholder="e.g., Q1 Lead Generation">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">AI Agent</label>
+                            <select class="form-control">
+                                <option>Sales Pro</option>
+                                <option>Support Assistant</option>
+                                <option>Appointment Setter</option>
+                                <option>Collections Agent</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Upload Contact List (CSV/XLS)</label>
+                        <div style="border: 1px dashed var(--border); border-radius: 8px; padding: 30px; text-align: center;">
+                            <i class="fas fa-file-csv" style="font-size: 48px; color: var(--gray); margin-bottom: 15px;"></i>
+                            <div style="margin-bottom: 15px;">Drag & drop your CSV or Excel file here</div>
+                            <div style="font-size: 12px; color: var(--gray); margin-bottom: 20px;">Required columns: Phone, Name, [Custom Fields]</div>
+                            <button class="btn btn-outline" onclick="uploadContactList()">
+                                <i class="fas fa-upload"></i> Browse Files
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Start Date & Time</label>
+                            <input type="datetime-local" class="form-control" value="2024-03-15T09:00">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Timezone</label>
+                            <select class="form-control">
+                                <option>America/New_York (EST)</option>
+                                <option>America/Chicago (CST)</option>
+                                <option>America/Denver (MST)</option>
+                                <option>America/Los_Angeles (PST)</option>
+                                <option>Europe/London (GMT)</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Call Schedule</label>
+                        <div style="background: var(--light); padding: 15px; border-radius: 8px; margin-top: 8px;">
+                            <div style="display: flex; flex-wrap: wrap; gap: 15px;">
+                                <label style="display: flex; align-items: center; gap: 8px;">
+                                    <input type="checkbox" checked> Monday
+                                </label>
+                                <label style="display: flex; align-items: center; gap: 8px;">
+                                    <input type="checkbox" checked> Tuesday
+                                </label>
+                                <label style="display: flex; align-items: center; gap: 8px;">
+                                    <input type="checkbox" checked> Wednesday
+                                </label>
+                                <label style="display: flex; align-items: center; gap: 8px;">
+                                    <input type="checkbox" checked> Thursday
+                                </label>
+                                <label style="display: flex; align-items: center; gap: 8px;">
+                                    <input type="checkbox" checked> Friday
+                                </label>
+                                <label style="display: flex; align-items: center; gap: 8px;">
+                                    <input type="checkbox"> Saturday
+                                </label>
+                                <label style="display: flex; align-items: center; gap: 8px;">
+                                    <input type="checkbox"> Sunday
+                                </label>
+                            </div>
+                            
+                            <div style="margin-top: 15px; display: flex; gap: 15px; align-items: center;">
+                                <div>Call between:</div>
+                                <input type="time" class="form-control" style="width: 120px;" value="09:00">
+                                <div>and</div>
+                                <input type="time" class="form-control" style="width: 120px;" value="17:00">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Max Retry Attempts</label>
+                            <select class="form-control">
+                                <option>0 (No retry)</option>
+                                <option>1</option>
+                                <option selected>2</option>
+                                <option>3</option>
+                                <option>4</option>
+                                <option>5</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Delay Between Calls</label>
+                            <select class="form-control">
+                                <option>15 seconds</option>
+                                <option>30 seconds</option>
+                                <option selected>1 minute</option>
+                                <option>2 minutes</option>
+                                <option>5 minutes</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <button class="btn btn-primary" style="width: 100%; padding: 14px; margin-top: 10px;" onclick="launchCampaign()">
+                        <i class="fas fa-rocket"></i> Launch Campaign
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Additional Module Pages (Simplified for demo) -->
+            <div class="module-page" id="analytics">
+                <div class="page-header">
+                    <div>
+                        <h1 style="font-size: 28px; font-weight: 700; margin-bottom: 8px;">Call Analytics</h1>
+                        <p style="color: var(--gray);">Real-time insights and performance metrics</p>
+                    </div>
+                    <div class="page-actions">
+                        <button class="btn btn-outline" onclick="exportAnalytics()">
+                            <i class="fas fa-download"></i> Export Data
+                        </button>
+                        <button class="btn btn-primary" onclick="refreshAnalytics()">
+                            <i class="fas fa-sync-alt"></i> Refresh
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="section-card">
+                    <div style="text-align: center; padding: 40px;">
+                        <i class="fas fa-chart-bar" style="font-size: 64px; color: var(--primary); margin-bottom: 20px;"></i>
+                        <h3 style="margin-bottom: 15px;">Advanced Analytics Dashboard</h3>
+                        <p style="color: var(--gray); margin-bottom: 25px; max-width: 600px; margin-left: auto; margin-right: auto;">
+                            This module includes real-time call analytics, sentiment graphs, performance metrics,
+                            cost breakdowns, and interactive dashboards with data visualization.
+                        </p>
+                        <button class="btn btn-primary" onclick="showToast('Analytics dashboard would load with real data in production')">
+                            <i class="fas fa-eye"></i> View Demo Analytics
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="module-page" id="billing">
+                <div class="page-header">
+                    <div>
+                        <h1 style="font-size: 28px; font-weight: 700; margin-bottom: 8px;">Billing & Subscriptions</h1>
+                        <p style="color: var(--gray);">Stripe integration with usage-based billing</p>
+                    </div>
+                    <div class="page-actions">
+                        <button class="btn btn-outline" onclick="viewInvoices()">
+                            <i class="fas fa-file-invoice"></i> Invoices
+                        </button>
+                        <button class="btn btn-primary" onclick="addCredits()">
+                            <i class="fas fa-credit-card"></i> Add Credits
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="section-card">
+                    <div style="text-align: center; padding: 40px;">
+                        <i class="fas fa-credit-card" style="font-size: 64px; color: var(--primary); margin-bottom: 20px;"></i>
+                        <h3 style="margin-bottom: 15px;">Stripe Billing Integration</h3>
+                        <p style="color: var(--gray); margin-bottom: 25px; max-width: 600px; margin-left: auto; margin-right: auto;">
+                            This module includes subscription management, usage-based billing, credit wallet,
+                            invoice generation, overage alerts, and multi-currency support powered by Stripe.
+                        </p>
+                        <button class="btn btn-primary" onclick="showToast('Billing system connected to Stripe in production')">
+                            <i class="fas fa-wallet"></i> View Billing Details
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Add other module pages similarly -->
+            <!-- Calendar, Automation, Email, WhatsApp, Tenants, Security, API, Settings -->
+            
+        </div>
+    </div>
+    
+    <!-- Toast Notification Container -->
+    <div class="toast-container" id="toastContainer"></div>
+    
+    <script>
+        // Global State
+        let currentPage = 'dashboard';
+        let activeCalls = 12;
+        
+        // DOM Ready
+        document.addEventListener('DOMContentLoaded', function() {
+            // Navigation
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const page = this.getAttribute('data-page');
+                    navigateTo(page);
+                });
+            });
+            
+            // Tab Navigation
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.addEventListener('click', function() {
+                    const tabId = this.getAttribute('data-tab');
+                    switchTab(tabId);
+                });
+            });
+            
+            // Mobile Menu
+            document.getElementById('mobileMenuBtn').addEventListener('click', function() {
+                document.getElementById('sidebar').classList.toggle('active');
+            });
+            
+            // Tenant Selector
+            document.getElementById('tenantSelector').addEventListener('click', function() {
+                showToast('Tenant management dialog would open here');
+            });
+            
+            // User Avatar
+            document.getElementById('userAvatar').addEventListener('click', function() {
+                showToast('User profile menu would open here');
+            });
+            
+            // Initialize
+            updateActiveCalls();
+        });
+        
+        // Navigation function
+        function navigateTo(page) {
+            // Update active nav item
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.classList.remove('active');
+                if (item.getAttribute('data-page') === page) {
+                    item.classList.add('active');
+                }
+            });
+            
+            // Hide all pages
+            document.querySelectorAll('.module-page').forEach(pageEl => {
+                pageEl.classList.remove('active');
+            });
+            
+            // Show selected page
+            const targetPage = document.getElementById(page);
+            if (targetPage) {
+                targetPage.classList.add('active');
+                
+                // Update page title
+                const pageTitle = document.getElementById('pageTitle');
+                const pageTitles = {
+                    'dashboard': 'Dashboard',
+                    'ai-agents': 'AI Voice Agents',
+                    'telephony': 'Telephony Engine',
+                    'campaigns': 'Outbound Campaigns',
+                    'analytics': 'Call Analytics',
+                    'billing': 'Billing & Subscriptions',
+                    'calendar': 'Calendar & Scheduling',
+                    'automation': 'Automation Workflows',
+                    'email': 'Email Automation',
+                    'whatsapp': 'WhatsApp Integration',
+                    'tenants': 'Tenant Management',
+                    'security': 'Security & Compliance',
+                    'api': 'API & Documentation',
+                    'settings': 'System Settings'
+                };
+                
+                pageTitle.textContent = pageTitles[page] || 'VoiceFlow AI';
+                
+                // Close mobile menu if open
+                document.getElementById('sidebar').classList.remove('active');
+            }
+            
+            currentPage = page;
+        }
+        
+        // Tab switching
+        function switchTab(tabId) {
+            // Update active tab
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.classList.remove('active');
+                if (tab.getAttribute('data-tab') === tabId) {
+                    tab.classList.add('active');
+                }
+            });
+            
+            // Show active tab content
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.remove('active');
+                if (content.id === tabId) {
+                    content.classList.add('active');
+                }
+            });
+        }
+        
+        // Update active calls counter (simulation)
+        function updateActiveCalls() {
+            // Simulate call activity
+            setInterval(() => {
+                const change = Math.random() > 0.7 ? 1 : Math.random() > 0.5 ? -1 : 0;
+                activeCalls = Math.max(0, activeCalls + change);
+                document.getElementById('activeCalls').textContent = activeCalls;
+            }, 5000);
+        }
+        
+        // Test Agent Function
+        function testAgent() {
+            showToast('Testing AI agent voice pipeline...', 'info');
+            
+            // Simulate testing
+            setTimeout(() => {
+                showToast('Agent test completed successfully!', 'success');
+            }, 2000);
+        }
+        
+        // Make Test Call
+        function makeTestCall() {
+            showToast('Initiating test call to +1 (555) 987-6543...', 'info');
+            
+            // Simulate call
+            setTimeout(() => {
+                showToast('Test call connected. AI agent is now speaking.', 'success');
+                activeCalls++;
+                document.getElementById('activeCalls').textContent = activeCalls;
+            }, 1500);
+        }
+        
+        // Generate API Key
+        function generateApiKey() {
+            const apiKey = 'vf_' + Math.random().toString(36).substring(2, 15) + Math.random().toString(36).substring(2, 15);
+            showToast(`API Key Generated: ${apiKey.substring(0, 12)}... (Copied to clipboard)`, 'success');
+        }
+        
+        // Create New Agent
+        function createNewAgent() {
+            showToast('Opening AI Agent creation wizard...', 'info');
+            // In production, this would open a modal or redirect to agent creation
+        }
+        
+        // Edit Agent
+        function editAgent(agentName) {
+            showToast(`Editing agent: ${agentName}`, 'info');
+            document.getElementById('agentName').value = agentName;
+        }
+        
+        // Upload Knowledge Base
+        function uploadKnowledge() {
+            showToast('Knowledge base upload dialog would open here', 'info');
+        }
+        
+        // Save Agent Configuration
+        function saveAgentConfig() {
+            const agentName = document.getElementById('agentName').value;
+            showToast(`Configuration saved for agent: ${agentName}`, 'success');
+        }
+        
+        // Play Voice Preview
+        function playVoicePreview() {
+            showToast('Playing voice preview...', 'info');
+        }
+        
+        // Update Voice Speed
+        function updateVoiceSpeed(value) {
+            const speeds = {
+                0.5: 'Very Slow',
+                0.6: 'Slow',
+                0.7: 'Slow',
+                0.8: 'Slow',
+                0.9: 'Slightly Slow',
+                1.0: 'Normal',
+                1.1: 'Slightly Fast',
+                1.2: 'Fast',
+                1.3: 'Fast',
+                1.4: 'Very Fast',
+                1.5: 'Very Fast'
+            };
+            document.getElementById('voiceSpeedValue').textContent = speeds[value] || 'Normal';
+        }
+        
+        // Save Twilio Configuration
+        function saveTwilioConfig() {
+            showToast('Twilio configuration saved successfully', 'success');
+        }
+        
+        // Test SIP Connection
+        function testSipConnection() {
+            showToast('Testing SIP connection...', 'info');
+            setTimeout(() => {
+                showToast('SIP connection test successful', 'success');
+            }, 2000);
+        }
+        
+        // Update Latency
+        function updateLatency(value) {
+            document.getElementById('latencyValue').textContent = value + 'ms';
+        }
+        
+        // Test Streaming Pipeline
+        function testStreamingPipeline() {
+            showToast('Testing real-time STT → LLM → TTS pipeline...', 'info');
+            setTimeout(() => {
+                showToast('Pipeline test completed. Latency: 142ms', 'success');
+            }, 2500);
+        }
+        
+        // Create New Campaign
+        function createNewCampaign() {
+            showToast('Opening campaign creation wizard...', 'info');
+        }
+        
+        // Pause Campaign
+        function pauseCampaign(campaignName) {
+            showToast(`Pausing campaign: ${campaignName}`, 'info');
+        }
+        
+        // View Campaign Report
+        function viewCampaignReport(campaignName) {
+            showToast(`Generating report for: ${campaignName}`, 'info');
+        }
+        
+        // Upload Contact List
+        function uploadContactList() {
+            showToast('Contact list upload dialog would open here', 'info');
+        }
+        
+        // Launch Campaign
+        function launchCampaign() {
+            showToast('Campaign launched successfully!', 'success');
+        }
+        
+        // Export Campaign Data
+        function exportCampaignData() {
+            showToast('Exporting campaign data as CSV...', 'info');
+            setTimeout(() => {
+                showToast('Campaign data exported successfully', 'success');
+            }, 1500);
+        }
+        
+        // Test All Agents
+        function testAllAgents() {
+            showToast('Testing all AI agents in parallel...', 'info');
+            setTimeout(() => {
+                showToast('All agents tested successfully', 'success');
+            }, 3000);
+        }
+        
+        // Test Telephony
+        function testTelephony() {
+            showToast('Running telephony diagnostics...', 'info');
+            setTimeout(() => {
+                showToast('All telephony systems operational', 'success');
+            }, 2500);
+        }
+        
+        // Add Credits
+        function addCredits() {
+            showToast('Opening credit purchase dialog...', 'info');
+        }
+        
+        // Generate Report
+        function generateReport() {
+            showToast('Generating analytics report...', 'info');
+            setTimeout(() => {
+                showToast('Report generated and downloaded', 'success');
+            }, 2000);
+        }
+        
+        // Test Workflow
+        function testWorkflow() {
+            showToast('Testing automation workflow...', 'info');
+        }
+        
+        // Export Analytics
+        function exportAnalytics() {
+            showToast('Exporting analytics data...', 'info');
+        }
+        
+        // Refresh Analytics
+        function refreshAnalytics() {
+            showToast('Refreshing analytics data...', 'info');
+            setTimeout(() => {
+                showToast('Analytics data refreshed', 'success');
+            }, 1500);
+        }
+        
+        // View Invoices
+        function viewInvoices() {
+            showToast('Loading invoice history...', 'info');
+        }
+        
+        // Toast Notification System
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = 'toast';
+            
+            let icon = 'info-circle';
+            if (type === 'success') icon = 'check-circle';
+            if (type === 'error') icon = 'exclamation-circle';
+            
+            toast.innerHTML = `
+                <i class="fas fa-${icon}" style="color: ${type === 'success' ? 'var(--secondary)' : type === 'error' ? 'var(--danger)' : 'var(--primary)'};"></i>
+                <span>${message}</span>
+            `;
+            
+            container.appendChild(toast);
+            
+            // Remove after 5 seconds
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateX(100%)';
+                setTimeout(() => {
+                    if (toast.parentNode) {
+                        toast.parentNode.removeChild(toast);
+                    }
+                }, 300);
+            }, 5000);
+        }
+        
+        // Simulate real-time updates
+        setInterval(() => {
+            // Randomly update some stats
+            if (Math.random() > 0.7) {
+                const agents = parseInt(document.getElementById('aiAgents').textContent);
+                if (agents < 10 && Math.random() > 0.8) {
+                    document.getElementById('aiAgents').textContent = agents + 1;
+                    showToast('New AI agent deployed automatically', 'info');
+                }
+            }
+            
+            if (Math.random() > 0.8) {
+                const successRate = document.getElementById('successRate');
+                const current = parseFloat(successRate.textContent);
+                const change = (Math.random() - 0.5) * 0.2;
+                const newRate = Math.max(85, Math.min(99, current + change));
+                successRate.textContent = newRate.toFixed(1) + '%';
+            }
+        }, 10000);
+    </script>
+</body>
+</html>
